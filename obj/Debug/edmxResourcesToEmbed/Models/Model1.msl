@@ -1,0 +1,51 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Mapping Space="C-S" xmlns="http://schemas.microsoft.com/ado/2009/11/mapping/cs">
+  <EntityContainerMapping StorageEntityContainer="Monitoring_InternshipModelStoreContainer" CdmEntityContainer="Monitoring_InternshipEntities1">
+    <EntitySetMapping Name="Errors">
+      <EntityTypeMapping TypeName="Monitoring_InternshipModel.Errors">
+        <MappingFragment StoreEntitySet="Errors">
+          <ScalarProperty Name="GPT_Solution" ColumnName="GPT Solution" />
+          <ScalarProperty Name="Error_Status" ColumnName="Error_Status" />
+          <ScalarProperty Name="UniqueID" ColumnName="UniqueID" />
+          <ScalarProperty Name="Error" ColumnName="Error" />
+          <ScalarProperty Name="SQL_DB_Name" ColumnName="SQL DB Name" />
+          <ScalarProperty Name="Source" ColumnName="Source" />
+          <ScalarProperty Name="SQL_Server_Name" ColumnName="SQL Server Name" />
+          <ScalarProperty Name="Description" ColumnName="Description" />
+          <ScalarProperty Name="URL" ColumnName="URL" />
+          <ScalarProperty Name="Controller" ColumnName="Controller" />
+          <ScalarProperty Name="ErrorDateTime" ColumnName="ErrorDateTime" />
+          <ScalarProperty Name="Priority" ColumnName="Priority" />
+          <ScalarProperty Name="Resolved" ColumnName="Resolved" />
+          <ScalarProperty Name="ResolvedDateTime" ColumnName="ResolvedDateTime" />
+          <ScalarProperty Name="Developer_Resolver_ID" ColumnName="Developer Resolver ID" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <EntitySetMapping Name="Mapping1">
+      <EntityTypeMapping TypeName="Monitoring_InternshipModel.Mapping1">
+        <MappingFragment StoreEntitySet="Mapping1">
+          <ScalarProperty Name="PriorityID" ColumnName="PriorityID" />
+          <ScalarProperty Name="PriorityName" ColumnName="PriorityName" />
+          <ScalarProperty Name="Priority" ColumnName="Priority" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <EntitySetMapping Name="Mapping2">
+      <EntityTypeMapping TypeName="Monitoring_InternshipModel.Mapping2">
+        <MappingFragment StoreEntitySet="Mapping2">
+          <ScalarProperty Name="DevoloperID" ColumnName="DevoloperID" />
+          <ScalarProperty Name="Name" ColumnName="Name" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <EntitySetMapping Name="Status">
+      <EntityTypeMapping TypeName="Monitoring_InternshipModel.Status">
+        <MappingFragment StoreEntitySet="Status">
+          <ScalarProperty Name="Status1" ColumnName="Status" />
+          <ScalarProperty Name="ID" ColumnName="ID" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+  </EntityContainerMapping>
+</Mapping>

@@ -1,0 +1,99 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Schema Namespace="Monitoring_InternshipModel.Store" Provider="System.Data.SqlClient" ProviderManifestToken="2012" Alias="Self" xmlns:store="http://schemas.microsoft.com/ado/2007/12/edm/EntityStoreSchemaGenerator" xmlns:customannotation="http://schemas.microsoft.com/ado/2013/11/edm/customannotation" xmlns="http://schemas.microsoft.com/ado/2009/11/edm/ssdl">
+  <EntityType Name="Errors">
+    <Key>
+      <PropertyRef Name="UniqueID" />
+    </Key>
+    <Property Name="UniqueID" Type="int" Nullable="false" />
+    <Property Name="Error" Type="nvarchar(max)" />
+    <Property Name="SQL DB Name" Type="nvarchar" MaxLength="255" />
+    <Property Name="Source" Type="nvarchar" MaxLength="255" />
+    <Property Name="SQL Server Name" Type="nvarchar" MaxLength="255" />
+    <Property Name="Description" Type="nvarchar(max)" />
+    <Property Name="URL" Type="nvarchar" MaxLength="255" />
+    <Property Name="Controller" Type="nvarchar" MaxLength="255" />
+    <Property Name="ErrorDateTime" Type="datetime" />
+    <Property Name="Priority" Type="varchar" MaxLength="1" />
+    <Property Name="Resolved" Type="nvarchar" MaxLength="255" />
+    <Property Name="ResolvedDateTime" Type="datetime" />
+    <Property Name="Developer Resolver ID" Type="int" />
+    <Property Name="Error_Status" Type="int" />
+    <Property Name="GPT Solution" Type="varchar(max)" />
+  </EntityType>
+  <EntityType Name="Mapping1">
+    <Key>
+      <PropertyRef Name="Priority" />
+    </Key>
+    <Property Name="PriorityID" Type="int" Nullable="false" />
+    <Property Name="PriorityName" Type="varchar" MaxLength="10" />
+    <Property Name="Priority" Type="varchar" MaxLength="1" Nullable="false" />
+  </EntityType>
+  <EntityType Name="Mapping2">
+    <Key>
+      <PropertyRef Name="DevoloperID" />
+    </Key>
+    <Property Name="DevoloperID" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+    <Property Name="Name" Type="varchar" MaxLength="20" />
+  </EntityType>
+  <EntityType Name="Status">
+    <Key>
+      <PropertyRef Name="ID" />
+    </Key>
+    <Property Name="ID" Type="int" Nullable="false" />
+    <Property Name="Status" Type="varchar" MaxLength="255" />
+  </EntityType>
+  <Association Name="FK_Error_Priority">
+    <End Role="Mapping1" Type="Self.Mapping1" Multiplicity="0..1" />
+    <End Role="Errors" Type="Self.Errors" Multiplicity="*" />
+    <ReferentialConstraint>
+      <Principal Role="Mapping1">
+        <PropertyRef Name="Priority" />
+      </Principal>
+      <Dependent Role="Errors">
+        <PropertyRef Name="Priority" />
+      </Dependent>
+    </ReferentialConstraint>
+  </Association>
+  <Association Name="FK_Errors_Mapping2">
+    <End Role="Mapping2" Type="Self.Mapping2" Multiplicity="0..1" />
+    <End Role="Errors" Type="Self.Errors" Multiplicity="*" />
+    <ReferentialConstraint>
+      <Principal Role="Mapping2">
+        <PropertyRef Name="DevoloperID" />
+      </Principal>
+      <Dependent Role="Errors">
+        <PropertyRef Name="Developer Resolver ID" />
+      </Dependent>
+    </ReferentialConstraint>
+  </Association>
+  <Association Name="FK_StatusID">
+    <End Role="Status" Type="Self.Status" Multiplicity="0..1" />
+    <End Role="Errors" Type="Self.Errors" Multiplicity="*" />
+    <ReferentialConstraint>
+      <Principal Role="Status">
+        <PropertyRef Name="ID" />
+      </Principal>
+      <Dependent Role="Errors">
+        <PropertyRef Name="Error_Status" />
+      </Dependent>
+    </ReferentialConstraint>
+  </Association>
+  <EntityContainer Name="Monitoring_InternshipModelStoreContainer">
+    <EntitySet Name="Errors" EntityType="Self.Errors" Schema="dbo" store:Type="Tables" />
+    <EntitySet Name="Mapping1" EntityType="Self.Mapping1" Schema="dbo" store:Type="Tables" />
+    <EntitySet Name="Mapping2" EntityType="Self.Mapping2" Schema="dbo" store:Type="Tables" />
+    <EntitySet Name="Status" EntityType="Self.Status" Schema="dbo" store:Type="Tables" />
+    <AssociationSet Name="FK_Error_Priority" Association="Self.FK_Error_Priority">
+      <End Role="Mapping1" EntitySet="Mapping1" />
+      <End Role="Errors" EntitySet="Errors" />
+    </AssociationSet>
+    <AssociationSet Name="FK_Errors_Mapping2" Association="Self.FK_Errors_Mapping2">
+      <End Role="Mapping2" EntitySet="Mapping2" />
+      <End Role="Errors" EntitySet="Errors" />
+    </AssociationSet>
+    <AssociationSet Name="FK_StatusID" Association="Self.FK_StatusID">
+      <End Role="Status" EntitySet="Status" />
+      <End Role="Errors" EntitySet="Errors" />
+    </AssociationSet>
+  </EntityContainer>
+</Schema>

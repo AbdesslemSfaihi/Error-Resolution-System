@@ -1,0 +1,62 @@
+﻿@model InternshipMonitoringProject.Models.Mapping2ViewModel
+
+@{
+    Layout = null;
+}
+
+<style>
+    .edit-popup-container {
+        position: fixed;
+        left: 22%;
+        right: 22%;
+        top: 12%;
+        bottom: 0;
+        margin: auto;
+        max-width: 600px; /* Optionally set a maximum width for the pop-up container */
+        background-color: #fff;
+        padding: 20px;
+    }
+
+        /* Optional styles for better visual appearance */
+        .edit-popup-container h2 {
+            text-align: center;
+        }
+
+        .edit-popup-container hr {
+            margin-top: 10px;
+            margin-bottom: 20px;
+        }
+
+        .edit-popup-container .form-group {
+            margin-bottom: 15px;
+        }
+
+            .edit-popup-container .form-group label {
+                font-weight: bold;
+            }
+
+            .edit-popup-container .form-group .btn {
+                width: 100%; /* Make the Save button full width */
+            }
+</style>
+
+<h2>Edit Developer</h2>
+<hr />
+
+@using (Html.BeginForm())
+{
+    @Html.AntiForgeryToken()
+
+    @Html.ValidationSummary(true, "", new { @class = "text-danger" })
+    @Html.HiddenFor(model => model.DevoloperID)
+
+    <div class="form-group">
+        @Html.LabelFor(model => model.Name, "Name")
+        @Html.EditorFor(model => model.Name, new { @class = "form-control" })
+        @Html.ValidationMessageFor(model => model.Name, "", new { @class = "text-danger" })
+    </div>
+
+    <div class="form-group">
+        <input type="submit" value="Save" class="btn btn-primary" />
+    </div>
+}

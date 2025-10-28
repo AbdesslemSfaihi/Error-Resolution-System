@@ -1,0 +1,331 @@
+﻿@model InternshipMonitoringProject.Models.ErrorsViewModel
+
+@{
+    ViewBag.Title = "Dashboard";
+}
+
+<style>
+    .notification-icon {
+        position: absolute;
+        top: 100px;
+        right: 30px;
+        font-size: 20px;
+    }
+    .k-i-custom-exclamation::before {
+        content: "\0021"; /* Unicode character for exclamation mark */
+        color: red; /* Change the color to red */
+        }
+    .highlighted {
+        border: 1px solid red;
+        font-weight: bold;
+        color: red;
+    }
+</style>
+
+<h2>Dashboard</h2>
+<script src="https://cdn.jsdelivr.net/npm/sweetalert2@10"></script>
+<div>
+    <h3>Charts</h3>
+    <div class="notification-icon">
+        @if (ViewBag.UnresolvedHighPriorityErrorCount > 2)
+        {
+            <button id="emailNotificationButton" class="k-button k-primary k-button-icon @((int)ViewBag.UnresolvedHighPriorityErrorCount > 2 ? "highlighted" : "")">
+                ALERT ❗
+            </button>
+        }
+    </div>
+
+
+
+    
+    
+    
+    <script>
+        // Attach a click event handler to the email notification button
+        $("#emailNotificationButton").on("click", function () {
+            showEmailSentNotification();
+        });
+
+        function showEmailSentNotification() {
+            Swal.fire('Email Sent', 'An email notification has been sent.', 'success');
+        }
+
+        // Your existing chart click event handlers
+        // ...
+    </script>
+
+    <script>
+        $(function () {
+        var modelData = @Html.Raw(Json.Encode(Model.PieChartData));
+
+        $("#grid").kendoGrid({
+            dataSource: {
+                data: modelData,
+                schema: {
+                    model: {
+                        fields: {
+                            DeveloperName: { type: "string" },
+                            ResolvedErrorsCount: { type: "number" }
+                        }
+                    }
+                }
+            },
+            columns: [
+                { field: "DeveloperName", title: "Developer Name" },
+                { field: "ResolvedErrorsCount", title: "Resolved Errors Count" }
+            ],
+            sortable: true,
+            pageable: true,
+            resizable: true,
+            height: 400
+        });
+    });
+
+    function onPieChartItemClick(e) {
+    var developerName = e.dataItem.DeveloperName;
+        window.location.href = '@Url.Action("Index1", "Errors")?developer=' + encodeURIComponent(developerName);
+}
+
+
+        function onStackedColumnChartItemClick(e) {
+            var priority = e.category;
+            window.location.href = '@Url.Action("Index2", "Errors")?priority=' + encodeURIComponent(priority);
+        }
+    </script>
+
+    @(Html.Kendo().Chart(Model.PieChartData)
+        .Name("pieChart")
+        .Title("Resolved Errors per Developer For a Month")
+        .Legend(legend => legend.Position(ChartLegendPosition.Bottom))
+        .SeriesColors(new string[] { "#03a9f4", "#ff9800", "#fad84a", "#4caf50", "#FFC0CB" })
+        .Series(series =>
+        {
+            series.Pie(
+                model => model.ResolvedErrorsCount,
+                model => model.DeveloperName
+            ).Labels(labels => labels.Visible(true).Template("#= dataItem.DeveloperName #"));
+        })
+        .Tooltip(tooltip => tooltip.Template("${ category } - ${ value }").Visible(true))
+        .Events(events => events
+            .SeriesClick("onPieChartItemClick")
+        )
+    )
+</div>
+
+<br>
+<br />
+<div class="demo-section wide">
+    @(Html.Kendo().Chart(Model.StackedColumnChartData.OrderBy(item => item.PriorityID))
+        .Name("stackedColumnChart")
+        .Title("Resolved and Unresolved Errors by Priority")
+        .Legend(legend => legend.Position(ChartLegendPosition.Bottom))
+        .SeriesColors(new string[] { "#03a9f4", "#ff9800" })
+        .Series(series =>
+        {
+            series.Column(model => model.ResolvedCount).Name("Resolved").Stack("stack");
+            series.Column(model => model.UnresolvedCount).Name("Unresolved").Stack("stack");
+        })
+        .CategoryAxis(axis => axis.Categories(model => model.PriorityName))
+        .Tooltip(tooltip => tooltip.Visible(true).Template("#= category #: #= value #").Shared(true))
+        .Events(events => events
+            .SeriesClick("onStackedColumnChartItemClick") // Add the click event handler
+        )
+    )
+</div>
+<br />
+<div>
+    <h3>Errors</h3>
+    @{
+        var selectedDeveloper = ViewBag.SelectedDeveloper as string;
+    }
+    <h2>Errors @(!string.IsNullOrEmpty(selectedDeveloper) ? $"for Developer: {selectedDeveloper}" : null)</h2>
+    <style>
+        .custom-button {
+            display: inline-block;
+            padding: 6px 12px;
+            border: 1px solid #ccc;
+            background-color: #f7f7f7;
+            color: #333;
+            text-decoration: none;
+            border-radius: 4px;
+        }
+
+
+
+        .custom-button {
+            display: block;
+            margin: 0 auto;
+            padding: 6px 12px;
+            background-color: #4CAF50;
+            color: white;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            transition: background-color 0.3s;
+        }
+
+
+            .custom-button:hover {
+                background-color: #45a049;
+            }
+    </style>
+
+
+    <script>
+
+
+        function openEditWindow(uniqueID) {
+            var url = '@Url.Action("Edit", "Errors")/' + uniqueID;
+            $("#editWindow").data("kendoWindow").refresh({
+                url: url,
+                data: { uniqueID: uniqueID }
+            }).center().open();
+        }
+        function showGPTSolution(uniqueID) {
+    $.ajax({
+        url: '@Url.Action("GetGptSolution", "Errors")',
+        type: 'POST',
+        data: { id: uniqueID },
+        success: function (response) {
+            if (response) {
+                var dialog = $("#gptSolutionDialog").data("kendoWindow");
+                dialog.content("<p>" + response + "</p>");
+                dialog.open();
+            } else {
+                alert("No GPT Solution available for this error.");
+            }
+        },
+        error: function (xhr, status, error) {
+            console.log("Error: " + error);
+        }
+    });
+}
+
+
+
+
+    function sendGptData(uniqueID) {
+        $.ajax({
+            url: '@Url.Action("GetGptSolution", "Errors")',
+            type: 'POST',
+            data: { id: uniqueID },
+            success: function (response) {
+                if (response) {
+                    var dialog = $("#gptSolutionDialog").data("kendoWindow");
+                    dialog.content("<p>" + response + "</p>");
+                    dialog.open();
+
+                    // Dynamically change the button text and click behavior
+                    var button = $("a[data-uniqueid='" + uniqueID + "']");
+                    button.text("View Solution");
+                    button.attr("onclick", "showGPTSolution('" + uniqueID + "');");
+                } else {
+                    alert("No GPT Solution available for this error.");
+                }
+            },
+            error: function (xhr, status, error) {
+                console.log("Error: " + error);
+            }
+        });
+    }
+
+
+    </script>
+
+
+    @(Html.Kendo().Window()
+        .Name("editWindow")
+        .Title("Edit")
+        .Visible(false)
+        .Modal(true)
+        .Height(600)
+        .Width(600)
+        .Actions(actions => actions.Close())
+    )
+    @(Html.Kendo().Window()
+        .Name("gptSolutionDialog")
+        .Title("Chat GPT's Solution")
+        .Visible(false)
+        .Modal(true)
+        .Width(500)
+        .Actions(actions => actions.Close())
+        .Position(p => p.Top(150))
+        .Position(p => p.Left(440)))
+    @(Html.Kendo().Grid(Model.ErrorsData)
+        .Name("Grid")
+        .Columns(columns =>
+        {
+            columns.Command(command =>
+    {
+        columns.Template(@<text></text>).ClientTemplate(
+            "<a href='javascript:void(0);' class='custom-button' onclick='openEditWindow(\"#=UniqueID#\")'>Edit</a>"
+        ).Width(100).Title("Actions");
+    });
+
+            columns.Bound(p => p.UniqueID).Title("Unique ID").Width(120);
+            columns.Bound(p => p.Error).Title("Error").Width(200); ;
+            columns.Bound(p => p.SQL_DB_Name).Title("SQL DB Name").Width(150); ;
+            columns.Bound(p => p.Source).Title("Source").Width(100); ;
+            columns.Bound(p => p.SQL_Server_Name).Title("SQL Server Name").Width(180); ;
+            columns.Bound(p => p.Description).Title("Description").Width(500); ;
+            columns.Bound(p => p.URL).Title("URL").Width(300);
+            columns.Bound(p => p.Controller).Title("Controller").Width(130); ;
+            columns.Bound(p => p.ErrorDateTime).Title("ErrorDateTime").Width(200).ClientTemplate("#= kendo.toString(new Date(ErrorDateTime), 'dd/MM/yyyy HH:mm:ss') #");
+            columns.Bound(p => p.Mapping1Priority).Title("Priority").Width(100);
+            columns.Bound(p => p.Resolved).Title("Resolved").Width(110).ClientTemplate(
+            "# if (Resolved === 'Y') { #" +
+            "<span style='color: blue;'>#: Resolved #</span>" +
+            "# } else { #" +
+            "<span style='color: red;'>#: Resolved #</span>" +
+            "# } #"
+        );
+            columns.Bound(p => p.ResolvedDateTime).Title("ResolvedDateTime").Width(200)
+        .ClientTemplate("# if (ResolvedDateTime === null || ResolvedDateTime === '01/01/1970 01:00:00') { #" +
+                        "   #: '' #" + // Display an empty string for NULL or '01/01/1970 01:00:00'
+                        "# } else { #" +
+                        "   #: kendo.toString(new Date(ResolvedDateTime), 'dd/MM/yyyy HH:mm:ss') #" +
+                        "# } #");
+
+            columns.Bound(p => p.Mapping2Name).Title("DeveloperResolverName").Width(210);
+            columns.Bound(p => p.ErrorsStatus).Title("Error Status").Width(180).ClientTemplate(
+                    "# if (ErrorsStatus === 'Resolved') { #" +
+                    "<span style='color: green; border: 1px solid green; padding: 2px;'>#: ErrorsStatus #</span>" +
+                    "# } else if (ErrorsStatus === 'In Progress') { #" +
+                    "<span style='color: orange; border: 1px solid orange; padding: 2px;'>#: ErrorsStatus #</span>" +
+                    "# } else { #" +
+                    "<span style='color: red; border: 1px solid red; padding: 2px;'>#: ErrorsStatus #</span>" +
+                    "# } #"
+                );
+            columns.Bound(p => p.GPT_Solution).Title("Chat GPT's Solution").Width(180)
+    .ClientTemplate("# if (GPT_Solution !== null) { #" +
+        "<a href='javascript:void(0);' class='custom-button' data-uniqueid='#=UniqueID#' onclick='showGPTSolution(\"#=UniqueID#\");'>View Solution</a>" +
+        "# } else { #" +
+        "<a href='javascript:void(0);' class='custom-button' data-uniqueid='#=UniqueID#' onclick='sendGptData(\"#=UniqueID#\");'>Get GPT Help</a>" +
+        "# } #");
+
+
+        })
+
+
+        .HtmlAttributes(new { style = "height: 550px;" })
+        .Pageable( pageable => pageable
+            .Input(true)
+            .Numeric(false)
+         )
+        .Sortable()
+        .Scrollable(scr=>scr.Height(430))
+        .Filterable()
+        .DataSource(dataSource => dataSource
+            .Ajax()
+            .PageSize(20)
+            .ServerOperation(false)
+            .Model(model => model.Id(p => p.UniqueID))
+            .Create(create => create.Action("Create", "Errors"))
+            .Update(update => update.Action("Edit", "Errors"))
+        )
+    )
+</div>
+
+
+
+

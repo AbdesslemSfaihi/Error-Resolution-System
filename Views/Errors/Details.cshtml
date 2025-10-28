@@ -1,0 +1,114 @@
+﻿@model InternshipMonitoringProject.Models.Errors
+
+@{
+    ViewBag.Title = "Details";
+}
+
+<h2>Details</h2>
+
+<div>
+    <h4>Errors</h4>
+    <hr />
+    <dl class="dl-horizontal">
+        <dt>
+            @Html.DisplayNameFor(model => model.Error)
+        </dt>
+
+        <dd>
+            @Html.DisplayFor(model => model.Error)
+        </dd>
+
+        <dt>
+            @Html.DisplayNameFor(model => model.SQL_DB_Name)
+        </dt>
+
+        <dd>
+            @Html.DisplayFor(model => model.SQL_DB_Name)
+        </dd>
+
+        <dt>
+            @Html.DisplayNameFor(model => model.Source)
+        </dt>
+
+        <dd>
+            @Html.DisplayFor(model => model.Source)
+        </dd>
+
+        <dt>
+            @Html.DisplayNameFor(model => model.SQL_Server_Name)
+        </dt>
+
+        <dd>
+            @Html.DisplayFor(model => model.SQL_Server_Name)
+        </dd>
+
+        <dt>
+            @Html.DisplayNameFor(model => model.Description)
+        </dt>
+
+        <dd>
+            @Html.DisplayFor(model => model.Description)
+        </dd>
+
+        <dt>
+            @Html.DisplayNameFor(model => model.URL)
+        </dt>
+
+        <dd>
+            @Html.DisplayFor(model => model.URL)
+        </dd>
+
+        <dt>
+            @Html.DisplayNameFor(model => model.Controller)
+        </dt>
+
+        <dd>
+            @Html.DisplayFor(model => model.Controller)
+        </dd>
+
+        <dt>
+            @Html.DisplayNameFor(model => model.ErrorDateTime)
+        </dt>
+
+        <dd>
+            @Html.DisplayFor(model => model.ErrorDateTime)
+        </dd>
+
+        <dt>
+            @Html.DisplayNameFor(model => model.Resolved)
+        </dt>
+
+        <dd>
+            @Html.DisplayFor(model => model.Resolved)
+        </dd>
+
+        <dt>
+            @Html.DisplayNameFor(model => model.ResolvedDateTime)
+        </dt>
+
+        <dd>
+            @Html.DisplayFor(model => model.ResolvedDateTime)
+        </dd>
+
+        <dt>
+            @Html.DisplayNameFor(model => model.Mapping2.Name)
+        </dt>
+
+        <dd>
+            @Html.DisplayFor(model => model.Mapping2.Name)
+        </dd>
+
+        <dt>
+            @Html.DisplayNameFor(model => model.Mapping1.PriorityName)
+        </dt>
+
+        <dd>
+            @Html.DisplayFor(model => model.Mapping1.PriorityName)
+        </dd>
+
+    </dl>
+</div>
+<p>
+    @Html.ActionLink("Edit", "Edit", new { id = Model.UniqueID }) |
+    @Html.ActionLink("Back to List", "Index")
+</p>

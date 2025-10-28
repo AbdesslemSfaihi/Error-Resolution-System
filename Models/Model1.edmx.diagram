@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<edmx:Edmx Version="3.0" xmlns:edmx="http://schemas.microsoft.com/ado/2009/11/edmx">
+ <!-- EF Designer content (DO NOT EDIT MANUALLY BELOW HERE) -->
+  <edmx:Designer xmlns="http://schemas.microsoft.com/ado/2009/11/edmx">
+    <!-- Diagram content (shape and connector positions) -->
+    <edmx:Diagrams>
+      <Diagram DiagramId="5ad9eba8d6c049e3820d1d46883697af" Name="Diagram1" ZoomLevel="86">
+        <EntityTypeShape EntityType="Monitoring_InternshipModel.Errors" Width="1.5" PointX="3.625" PointY="1" IsExpanded="true" />
+        <EntityTypeShape EntityType="Monitoring_InternshipModel.Mapping1" Width="1.5" PointX="0.75" PointY="2.125" IsExpanded="true" />
+        <EntityTypeShape EntityType="Monitoring_InternshipModel.Mapping2" Width="1.5" PointX="6.875" PointY="1.75" IsExpanded="true" />
+        <AssociationConnector Association="Monitoring_InternshipModel.FK__Errors__Develope__5070F446" ManuallyRouted="false" />
+        <AssociationConnector Association="Monitoring_InternshipModel.FK_Error_Priority" ManuallyRouted="false" />
+        <EntityTypeShape EntityType="Monitoring_InternshipModel.Status" Width="1.5" PointX="0.75" PointY="4.875" />
+        <AssociationConnector Association="Monitoring_InternshipModel.FK_StatusID" />
+      </Diagram>
+    </edmx:Diagrams>
+  </edmx:Designer>
+</edmx:Edmx>

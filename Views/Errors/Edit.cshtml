@@ -1,0 +1,82 @@
+﻿@model InternshipMonitoringProject.Models.Errors
+
+@{
+    Layout = null;
+}
+
+@{
+    ViewBag.Title = "Edit";
+}
+
+<style>
+    .edit-popup-container {
+        position: fixed;
+        left: 22%;
+        right: 22%;
+        top: 12%;
+        bottom: 0;
+        margin: auto;
+        max-width: 600px; /* Optionally set a maximum width for the pop-up container */
+        background-color: #fff;
+        padding: 20px;
+        
+    }
+
+        /* Optional styles for better visual appearance */
+        .edit-popup-container h2 {
+            text-align: center;
+        }
+
+        .edit-popup-container hr {
+            margin-top: 10px;
+            margin-bottom: 20px;
+        }
+
+        .edit-popup-container .form-group {
+            margin-bottom: 15px;
+        }
+
+            .edit-popup-container .form-group label {
+                font-weight: bold;
+            }
+
+            .edit-popup-container .form-group .btn {
+                width: 100%; /* Make the Save button full width */
+            }
+</style>
+
+<div class="edit-popup-container">
+    <h2>Edit Error</h2>
+    <hr />
+    @using (Html.BeginForm())
+    {
+        @Html.AntiForgeryToken()
+
+        <div class="form-group">
+            @Html.LabelFor(model => model.Priority, "Priority")
+            @Html.DropDownListFor(model => model.Priority, ViewBag.PriorityList as SelectList, new { @class = "form-control" })
+            @Html.ValidationMessageFor(model => model.Priority, "", new { @class = "text-danger" })
+        </div>
+
+        <div class="form-group">
+            @Html.LabelFor(model => model.Developer_Resolver_ID, "Developer Resolver Name")
+            @Html.DropDownListFor(model => model.Developer_Resolver_ID, ViewBag.ResolverList as SelectList, new { @class = "form-control" })
+            @Html.ValidationMessageFor(model => model.Developer_Resolver_ID, "", new { @class = "text-danger" })
+        </div>
+
+        <div class="form-group">
+            @Html.LabelFor(model => model.Resolved)
+            @Html.DropDownListFor(model => model.Resolved, new[] { new SelectListItem { Value = "Y", Text = "Yes" }, new SelectListItem { Value = "N", Text = "No" } }, new { @class = "form-control" })
+            @Html.ValidationMessageFor(model => model.Resolved, "", new { @class = "text-danger" })
+        </div>
+
+        <div class="form-group">
+            <input type="submit" value="Save" class="btn btn-primary" />
+        </div>
+    }
+</div>
+
+
+
+
+

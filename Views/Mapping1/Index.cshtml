@@ -1,0 +1,42 @@
+﻿@{
+    ViewBag.Title = "Priorities";
+}
+
+@model IEnumerable<InternshipMonitoringProject.Models.Mapping1ViewModel>
+<br />
+
+@(Html.Kendo().Grid(Model)
+    .Name("Grid")
+    .Columns(columns =>
+    {
+        columns.Bound(p => p.PriorityID).Title("Priority ID");
+        columns.Bound(p => p.PriorityName).Title("Priority Name");
+        columns.Bound(p => p.Priority).Title("Priority");
+        columns.Command(command =>
+        {
+            command.Edit();
+            command.Destroy();
+        }).Width(200);
+    })
+    @*.ToolBar(toolbar =>
+    {
+        toolbar.Create().Text("Create New Priority");
+    })*@
+    .HtmlAttributes(new { style = "height: 200px;" })
+    .Pageable(pageable => pageable
+        .Input(true)
+        .Numeric(false)
+     )
+    .Sortable()
+    .Scrollable(scr => scr.Height(430))
+    .Filterable()
+    .DataSource(dataSource => dataSource
+        .Ajax()
+        .PageSize(20)
+        .ServerOperation(false)
+        .Model(model => model.Id(p => p.PriorityID))
+        .Create(create => create.Action("Create", "Mapping1"))
+        .Update(update => update.Action("Edit", "Mapping1"))
+        .Destroy(destroy => destroy.Action("Delete", "Mapping1"))
+     )
+)

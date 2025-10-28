@@ -1,0 +1,61 @@
+﻿@model IEnumerable<InternshipMonitoringProject.Models.Mapping2ViewModel>
+
+<style>
+    .custom-button {
+        display: block;
+        float: left; /* Add this line to float the button to the left */
+        margin: 0; /* Remove margin: 0 auto; */
+        padding: 6px 12px;
+        background-color: #4CAF50;
+        color: white;
+        border: none;
+        border-radius: 4px;
+        cursor: pointer;
+        transition: background-color 0.3s;
+    }
+
+        /* Add a hover effect */
+        .custom-button:hover {
+            background-color: #45a049;
+        }
+
+</style>
+
+@{
+    ViewBag.Title = "Developers";
+
+    @(Html.Kendo().Grid(Model)
+                .Name("Grid")
+                .Columns(columns =>
+                {
+                    columns.Bound(p => p.DevoloperID).Title("Developer ID").Width(150);
+                    columns.Bound(p => p.Name).Title("Name").Width(150);
+                })
+                .ToolBar(toolbar =>
+    {
+        toolbar.Template(@<text>
+            @Html.ActionLink("Add New Developer", "CreateDeveloper", "Mapping2", null, new { @class = "custom-button" })
+        </text>);
+    })
+                .Editable(editable => editable.Mode(GridEditMode.InLine)) // Enable inline editing (including adding new records)
+                .HtmlAttributes(new { style = "height: 320px;" })
+                .Pageable(pageable => pageable
+                    .Input(true)
+                    .Numeric(false)
+                 )
+                .Sortable()
+                .Scrollable(scr => scr.Height(430))
+                .Filterable()
+                .DataSource(dataSource => dataSource
+                    .Ajax()
+                    .PageSize(20)
+                    .ServerOperation(false)
+                    .Model(model =>
+                    {
+                        model.Id(p => p.DevoloperID); // Set the ID property for the model
+                        model.Field(p => p.DevoloperID).Editable(false); // The DeveloperID field should not be editable (auto-generated)
+                    })
+                    .Create(create => create.Action("Create", "Mapping2")) // The action for creating a new record
+                 )
+)
+}

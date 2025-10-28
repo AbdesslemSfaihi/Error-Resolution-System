@@ -1,0 +1,105 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Schema Namespace="Monitoring_InternshipModel" Alias="Self" annotation:UseStrongSpatialTypes="false" xmlns:annotation="http://schemas.microsoft.com/ado/2009/02/edm/annotation" xmlns:customannotation="http://schemas.microsoft.com/ado/2013/11/edm/customannotation" xmlns="http://schemas.microsoft.com/ado/2009/11/edm">
+  <EntityType Name="Errors">
+    <Key>
+      <PropertyRef Name="UniqueID" />
+    </Key>
+    <Property Name="UniqueID" Type="Int32" Nullable="false" />
+    <Property Name="Error" Type="String" MaxLength="Max" FixedLength="false" Unicode="true" />
+    <Property Name="SQL_DB_Name" Type="String" MaxLength="255" FixedLength="false" Unicode="true" />
+    <Property Name="Source" Type="String" MaxLength="255" FixedLength="false" Unicode="true" />
+    <Property Name="SQL_Server_Name" Type="String" MaxLength="255" FixedLength="false" Unicode="true" />
+    <Property Name="Description" Type="String" MaxLength="Max" FixedLength="false" Unicode="true" />
+    <Property Name="URL" Type="String" MaxLength="255" FixedLength="false" Unicode="true" />
+    <Property Name="Controller" Type="String" MaxLength="255" FixedLength="false" Unicode="true" />
+    <Property Name="ErrorDateTime" Type="DateTime" Precision="3" />
+    <Property Name="Priority" Type="String" MaxLength="1" FixedLength="false" Unicode="false" a:GetterAccess="Public" xmlns:a="http://schemas.microsoft.com/ado/2006/04/codegeneration" />
+    <Property Name="Resolved" Type="String" MaxLength="255" FixedLength="false" Unicode="true" />
+    <Property Name="ResolvedDateTime" Type="DateTime" Precision="3" />
+    <Property Name="Developer_Resolver_ID" Type="Int32" a:GetterAccess="Public" xmlns:a="http://schemas.microsoft.com/ado/2006/04/codegeneration" />
+    <NavigationProperty Name="Mapping2" Relationship="Self.FK__Errors__Develope__5070F446" FromRole="Errors" ToRole="Mapping2" />
+    <NavigationProperty Name="Mapping1" Relationship="Self.FK_Error_Priority" FromRole="Errors" ToRole="Mapping1" />
+    <Property Name="Error_Status" Type="Int32" />
+    <NavigationProperty Name="Status" Relationship="Monitoring_InternshipModel.FK_StatusID" FromRole="Errors" ToRole="Status" />
+    <Property Name="GPT_Solution" Type="String" MaxLength="Max" FixedLength="false" Unicode="false" />
+  </EntityType>
+  <EntityType Name="Mapping1">
+    <Key>
+      <PropertyRef Name="Priority" />
+    </Key>
+    <Property Name="PriorityID" Type="Int32" Nullable="false" />
+    <Property Name="PriorityName" Type="String" MaxLength="10" FixedLength="false" Unicode="false" />
+    <Property Name="Priority" Type="String" MaxLength="1" FixedLength="false" Unicode="false" Nullable="false" />
+    <NavigationProperty Name="Errors" Relationship="Self.FK_Error_Priority" FromRole="Mapping1" ToRole="Errors" />
+  </EntityType>
+  <EntityType Name="Mapping2">
+    <Key>
+      <PropertyRef Name="DevoloperID" />
+    </Key>
+    <Property Name="DevoloperID" Type="Int32" Nullable="false" />
+    <Property Name="Name" Type="String" MaxLength="20" FixedLength="false" Unicode="false" />
+    <NavigationProperty Name="Errors" Relationship="Self.FK__Errors__Develope__5070F446" FromRole="Mapping2" ToRole="Errors" />
+  </EntityType>
+  <Association Name="FK__Errors__Develope__5070F446">
+    <End Role="Mapping2" Type="Self.Mapping2" Multiplicity="0..1" />
+    <End Role="Errors" Type="Self.Errors" Multiplicity="*" />
+    <ReferentialConstraint>
+      <Principal Role="Mapping2">
+        <PropertyRef Name="DevoloperID" />
+      </Principal>
+      <Dependent Role="Errors">
+        <PropertyRef Name="Developer_Resolver_ID" />
+      </Dependent>
+    </ReferentialConstraint>
+  </Association>
+  <Association Name="FK_Error_Priority">
+    <End Role="Mapping1" Type="Self.Mapping1" Multiplicity="0..1" />
+    <End Role="Errors" Type="Self.Errors" Multiplicity="*" />
+    <ReferentialConstraint>
+      <Principal Role="Mapping1">
+        <PropertyRef Name="Priority" />
+      </Principal>
+      <Dependent Role="Errors">
+        <PropertyRef Name="Priority" />
+      </Dependent>
+    </ReferentialConstraint>
+  </Association>
+  <EntityContainer Name="Monitoring_InternshipEntities1" annotation:LazyLoadingEnabled="true">
+    <EntitySet Name="Errors" EntityType="Self.Errors" />
+    <EntitySet Name="Mapping1" EntityType="Self.Mapping1" />
+    <EntitySet Name="Mapping2" EntityType="Self.Mapping2" />
+    <AssociationSet Name="FK__Errors__Develope__5070F446" Association="Self.FK__Errors__Develope__5070F446">
+      <End Role="Mapping2" EntitySet="Mapping2" />
+      <End Role="Errors" EntitySet="Errors" />
+    </AssociationSet>
+    <AssociationSet Name="FK_Error_Priority" Association="Self.FK_Error_Priority">
+      <End Role="Mapping1" EntitySet="Mapping1" />
+      <End Role="Errors" EntitySet="Errors" />
+    </AssociationSet>
+    <EntitySet Name="Status" EntityType="Monitoring_InternshipModel.Status" />
+    <AssociationSet Name="FK_StatusID" Association="Monitoring_InternshipModel.FK_StatusID">
+      <End Role="Status" EntitySet="Status" />
+      <End Role="Errors" EntitySet="Errors" />
+    </AssociationSet>
+  </EntityContainer>
+  <EntityType Name="Status">
+    <Key>
+      <PropertyRef Name="ID" />
+    </Key>
+    <Property Name="ID" Type="Int32" Nullable="false" />
+    <Property Name="Status1" Type="String" MaxLength="255" FixedLength="false" Unicode="false" />
+    <NavigationProperty Name="Errors" Relationship="Monitoring_InternshipModel.FK_StatusID" FromRole="Status" ToRole="Errors" />
+  </EntityType>
+  <Association Name="FK_StatusID">
+    <End Type="Monitoring_InternshipModel.Status" Role="Status" Multiplicity="0..1" />
+    <End Type="Monitoring_InternshipModel.Errors" Role="Errors" Multiplicity="*" />
+    <ReferentialConstraint>
+      <Principal Role="Status">
+        <PropertyRef Name="ID" />
+      </Principal>
+      <Dependent Role="Errors">
+        <PropertyRef Name="Error_Status" />
+      </Dependent>
+    </ReferentialConstraint>
+  </Association>
+</Schema>

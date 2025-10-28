@@ -1,0 +1,55 @@
+﻿@model IEnumerable<InternshipMonitoringProject.Models.ErrorsViewModel>
+
+<h2>Errors Based On The Priority : @ViewBag.SelectedPriority</h2>
+<br />
+
+<div id="grid"></div>
+
+<script>
+    // JavaScript code to initialize the grid with the appropriate columns
+    $(function () {
+        $("#grid").kendoGrid({
+            dataSource: {
+                data: @Html.Raw(Json.Encode(Model)),
+                schema: {
+                    model: {
+                        fields: {
+                            UniqueID: { type: "number" },
+                            Error: { type: "string" },
+                            SQL_DB_Name: { type: "string" },
+                            Source: { type: "string" },
+                            SQL_Server_Name: { type: "string" },
+                            ResolvedDateTime: { type: "date" },
+                            ErrorsStatus: { type: "string" },
+                            Priority: { type: "string" }, // Use the Priority property
+                        }
+                    }
+                }
+            },
+            columns: [
+                { field: "UniqueID", title: "ID" },
+                { field: "Error", title: "Error Message" },
+                { field: "SQL_DB_Name", title: "Database Name" },
+                { field: "Source", title: "Source" },
+                { field: "SQL_Server_Name", title: "SQL Server Name" },
+                {
+                    field: "ResolvedDateTime",
+                    title: "Resolved Date Time",
+                    template: "#= kendo.toString(ResolvedDateTime, 'yyyy-MM-dd HH:mm:ss') #"
+                },
+                { field: "ErrorsStatus", title: "ErrorsStatus" },
+                { field: "Priority", title: "Priority" }, // Use the Priority column
+            ],
+            sortable: true,
+            pageable: true,
+            resizable: true,
+        });
+    });
+
+    // Modify the function to use the "category" instead of "category.PriorityID"
+    function onStackedColumnChartItemClick(e) {
+        var priority = e.category;
+        window.location.href = '@Url.Action("Index2", "Errors")?priority=' + encodeURIComponent(priority);
+    }
+</script>
+
